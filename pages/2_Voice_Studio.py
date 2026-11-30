@@ -1,5 +1,7 @@
 import streamlit as st
 from audio_quality import analyze_audio
+import hashlib
+from speech_review import render_speech_review
 
 st.set_page_config(
     page_title="Voice Studio",
@@ -115,3 +117,7 @@ if audio is not None:
         file_name=audio.name,
         mime=audio.type
     )
+
+    audio_id = hashlib.sha256(audio.getvalue()).hexdigest()
+
+    speech_review = render_speech_review(audio_id)
