@@ -3,6 +3,7 @@ from audio_quality import analyze_audio
 import hashlib
 from speech_review import render_speech_review
 from dataset_store import save_speech_sample
+from speech_to_text import transcribe_audio, SPEECH_MODEL
 
 st.set_page_config(
     page_title="Voice Studio",
@@ -108,6 +109,64 @@ if audio is not None:
             "supports 16-bit PCM WAV recordings."
         )
 
+        st.divider()
+    st.subheader("Grok Automatic Transcription")
+
+    st.caption(f"Speech model: {SPEECH_MODEL}")
+
+    stt_id = hashlib.sha256(
+        audio.getvalue()
+    ).hexdigest()
+
+    stt_key = f"grok_transcript_{stt_id}"
+
+    api_consent = st.checkbox(
+        "I authorize sending this recording to xAI "
+        "for automatic transcription.",
+        key=f"api_consent_{stt_id}"
+    )
+
+    if st.button(
+        "Transcribe with Grok",
+        type="primary",
+        disabled=not api_consent
+    ):
+
+        with st.spinner("Grok is transcribing the audio..."):
+
+            try:
+                result = transcribe_audio(
+                    audio_bytes=audio.getvalue(),
+                    filename=audio.name,
+                    mime_type=audio.type
+                )
+
+                st.session_state[stt_key] = result
+
+            except Exception as error:
+                st.error(
+                    f"Transcription failed: "
+                    f"{type(error).__name__}"
+                )
+
+    if stt_key in st.session_state:
+
+        result = st.session_state[stt_key]
+
+        st.markdown("**Grok Transcription**")
+
+        st.write(result.get("text") or "No speech detected.")
+
+        st.caption(
+            f"Detected language: "
+            f"{result.get('language', 'Unknown')}"
+        )
+
+        if result.get("words"):
+
+            with st.expander("Word-level timestamps"):
+                st.dataframe(result["words"])
+                
     transcript = st.text_area(
         "Human Transcription",
         height=150,
