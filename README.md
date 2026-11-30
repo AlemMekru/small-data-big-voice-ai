@@ -255,6 +255,73 @@ Small Data. Big Voice. is an independent open-source initiative and is not affil
 
 ---
 
-**Small Data. Big Voice.**
+## About the Author
 
-*Every language deserves an intelligent voice.*
+**Alem Mekru** | Software Engineer & Applied AI Researcher
+
+Based in British Columbia, Canada, I bring over 20 years of
+professional software engineering and technology experience,
+combined with academic specialization in artificial intelligence
+and multilingual AI systems.
+
+### Education & Professional Background
+
+- **Ph.D. in Applied Artificial Intelligence** — Alma Mater Europaea, Europe (in progress)
+- **MSc in Artificial Intelligence**
+- **BSc in Computer Science**
+- **20+ years of professional software engineering and technology experience**
+- Former ICT Specialist — United Nations Development Programme (UNDP/UNV)
+- Multilingual: English, French and Amharic
+
+### Areas of Expertise
+
+- Artificial Intelligence and Machine Learning
+- Large Language Models and Foundation Models
+- Multilingual Natural Language Processing
+- Human-in-the-Loop AI Training and Evaluation
+- Speech Recognition and Linguistic Annotation
+- Enterprise Software Engineering
+- Agentic AI and Autonomous Systems
+- AI Integration and API Development
+
+### Research Interests
+
+- Low-resource and underrepresented language AI
+- Multilingual foundation model evaluation
+- Human feedback and training data quality assurance
+- Speech recognition, phonetics and prosody
+- Linguistic representation and cultural alignment
+- Trustworthy and explainable AI
+- Agentic AI and runtime verification
+
+### Research Vision
+
+As a multilingual software engineer and applied AI researcher,
+I am committed to bridging the gap between advances in
+artificial intelligence and the needs of linguistically
+underrepresented communities.
+
+I am particularly interested in improving the ability of
+foundation models to understand, speak and communicate naturally
+across languages through human-guided training, linguistic
+evaluation and high-quality training data.
+
+**Small Data. Big Voice.** reflects my commitment to developing
+inclusive, trustworthy and accessible AI technologies that
+respect humanity's linguistic and cultural diversity.
+
+### Connect
+
+[![GitHub](https://img.shields.io/badge/GitHub-AlemMekru-181717?logo=github&logoColor=white)](https://github.com/AlemMekru/)
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Alem_Mekru-0077B5?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alemmekru/)
+
+📍 Greater Vancouver, British Columbia, Canada
+
+---
+
+# Small Data. Big Voice.
+
+### AI for the Linguistic Frontier
+
+**Every language deserves an intelligent voice.**
