@@ -4,6 +4,7 @@ import hashlib
 from speech_review import render_speech_review
 from dataset_store import save_speech_sample
 from speech_to_text import transcribe_audio, SPEECH_MODEL
+from transcription_metrics import evaluate_transcription
 
 st.set_page_config(
     page_title="Voice Studio",
@@ -166,11 +167,12 @@ if audio is not None:
 
             with st.expander("Word-level timestamps"):
                 st.dataframe(result["words"])
-                
+
     transcript = st.text_area(
         "Human Transcription",
         height=150,
-        placeholder="Transcribe the speech in its original language..."
+        placeholder="Transcribe the speech in its original language...",
+        key=f"human_transcript_{stt_id}"
     )
 
     st.download_button(
@@ -181,6 +183,49 @@ if audio is not None:
     )
 
     audio_id = hashlib.sha256(audio.getvalue()).hexdigest()
+
+    transcription_metrics = None
+    grok_result = st.session_state.get(stt_key)
+
+    if grok_result is not None and transcript.strip():
+
+        st.divider()
+        st.subheader("AI Transcription Error Analysis")
+
+        hypothesis = grok_result.get("text")
+
+        if isinstance(hypothesis, str):
+
+            try:
+                transcription_metrics = evaluate_transcription(
+                    reference=transcript,
+                    hypothesis=hypothesis
+                )
+
+                col1, col2, col3 = st.columns(3)
+
+                col1.metric(
+                    "Word Error Rate",
+                    f"{transcription_metrics['wer']:.1%}"
+                )
+
+                col2.metric(
+                    "Character Error Rate",
+                    f"{transcription_metrics['cer']:.1%}"
+                )
+
+                col3.metric(
+                    "Word Errors",
+                    transcription_metrics["word_errors"]
+                )
+
+                st.caption(
+                    "Lower error rates indicate closer agreement "
+                    "with the human reference transcription."
+                )
+
+            except ValueError as error:
+                st.warning(str(error))
 
     speech_review = render_speech_review(audio_id)
 
@@ -247,12 +292,19 @@ if audio is not None:
             st.warning("Clear errors or change your decision.")
 
         else:
-
             review = {
                 **speech_review,
                 "review_decision": decision,
                 "consent_confirmed": consent,
-                "human_review_confirmed": confirmed
+                "human_review_confirmed": confirmed,
+                "ai_transcription": {
+                    "provider": "xAI",
+                    "requested_model": SPEECH_MODEL,
+                    "text": grok_result.get("text"),
+                    "detected_language": grok_result.get("language"),
+                    "word_timestamps": grok_result.get("words", []),
+                    "metrics": transcription_metrics
+                } if grok_result is not None else None
             }
 
             try:
