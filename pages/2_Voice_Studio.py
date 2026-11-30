@@ -2,6 +2,7 @@ import streamlit as st
 from audio_quality import analyze_audio
 import hashlib
 from speech_review import render_speech_review
+from dataset_store import save_speech_sample
 
 st.set_page_config(
     page_title="Voice Studio",
@@ -51,6 +52,8 @@ if audio is not None:
 
     st.audio(audio)
     st.subheader("Automated Audio Quality Analysis")
+
+    quality = None
 
     try:
         quality = analyze_audio(audio.getvalue())
@@ -121,3 +124,94 @@ if audio is not None:
     audio_id = hashlib.sha256(audio.getvalue()).hexdigest()
 
     speech_review = render_speech_review(audio_id)
+
+
+    st.divider()
+    st.subheader("Speech Training Dataset")
+
+    decision = st.radio(
+        "Final Review Decision",
+        ["Accept", "Needs Correction", "Reject"],
+        horizontal=True,
+        index=None,
+        key=f"review_decision_{audio_id}"
+    )
+
+    if quality and (
+        quality["duration"] < 1
+        or quality["peak_level"] < 0.01
+    ):
+        st.warning(
+            "Recording is unusually short or quiet. "
+            "Review carefully before accepting."
+        )
+
+    consent = st.checkbox(
+        "I have permission to store and use this recording "
+        "for AI training and evaluation.",
+        key=f"consent_{audio_id}"
+    )
+
+    confirmed = st.checkbox(
+        "I have personally reviewed this speech sample.",
+        key=f"confirmed_{audio_id}"
+    )
+
+    saved_key = f"speech_saved_{audio_id}"
+
+    if st.button(
+        "Save Speech Annotation",
+        type="primary",
+        disabled=st.session_state.get(saved_key, False)
+    ):
+
+        if not language.strip():
+            st.warning("Enter the speech language.")
+
+        elif decision is None:
+            st.warning("Select a review decision.")
+
+        elif not consent or not confirmed:
+            st.warning("Confirm consent and human review.")
+
+        elif decision != "Reject" and not transcript.strip():
+            st.warning("Enter the human transcription.")
+
+        elif decision != "Accept" and not speech_review[
+            "reviewer_feedback"
+        ].strip():
+            st.warning("Explain the linguistic issues.")
+
+        elif decision == "Accept" and speech_review[
+            "error_categories"
+        ]:
+            st.warning("Clear errors or change your decision.")
+
+        else:
+
+            review = {
+                **speech_review,
+                "review_decision": decision,
+                "consent_confirmed": consent,
+                "human_review_confirmed": confirmed
+            }
+
+            try:
+                save_speech_sample(
+                    audio_bytes=audio.getvalue(),
+                    filename=audio.name,
+                    language=language,
+                    recording_type=recording_type,
+                    transcript=transcript,
+                    quality=quality,
+                    review=review
+                )
+
+                st.session_state[saved_key] = True
+                st.rerun()
+
+            except (ValueError, OSError) as error:
+                st.error(f"Unable to save: {error}")
+
+    if st.session_state.get(saved_key, False):
+        st.success("Speech annotation saved successfully!")
