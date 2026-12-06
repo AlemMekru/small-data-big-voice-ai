@@ -137,17 +137,37 @@ These are exploratory observations from a small number of recordings, not a comp
 
 ```mermaid
 flowchart TD
-    A[Human Speech and Text] --> B[AI Training Workbench]
-    B --> C[Grok Text API]
-    B --> D[Grok Speech API]
-    B --> E[Audio Signal Analysis]
-    C --> F[Human Linguistic Evaluation]
-    D --> F
-    E --> F
-    F --> G[Transcription Error Analysis]
-    F --> H[Structured Human Feedback]
-    G --> I[Training Dataset]
-    H --> I
+    A[Human Speech and Text] --> B[AI Evaluation Workbench]
+
+    B --> C[Translation Studio]
+    B --> D[Voice and Audio Studio]
+
+    C --> E[Grok Text API]
+    D --> F[Grok Speech API]
+    D --> G[Audio Signal Analysis]
+    D --> H[Interactive Waveform and Segment Selection]
+
+    E --> I[Human Linguistic Evaluation]
+    F --> I
+    G --> I
+
+    H --> J[Timestamped Segment Annotation]
+    J --> K[Speaker, Tone and Error Labels]
+
+    I --> L[WER and CER Analysis]
+    I --> M[Human Corrections and Feedback]
+
+    K --> N[Structured JSONL Datasets]
+    L --> N
+    M --> N
+
+    classDef ai fill:#ede9fe,stroke:#7c3aed,color:#4c1d95
+    classDef human fill:#cffafe,stroke:#0891b2,color:#164e63
+    classDef output fill:#dcfce7,stroke:#16a34a,color:#14532d
+
+    class E,F ai
+    class H,I,J,K,M human
+    class N output
 ```
 
 ## Technology Stack
