@@ -20,6 +20,19 @@ Bridging language barriers in artificial intelligence through human-guided train
 
 The platform combines foundation model integration, digital signal processing and human linguistic expertise to investigate AI performance across the linguistic long tail.
 
+
+## Application Preview
+
+### Interactive Voice & Audio Annotation Studio
+
+![Voice and Audio Annotation Studio](images/voice_audio_annotation_studio.png)
+
+*Illustrative interface preview showcasing interactive waveform
+selection, timestamp-based annotation, segment playback,
+speaker labeling, linguistic error classification and structured
+human feedback.*
+
+
 ## Core Capabilities
 
 ### Translation & Localization Studio
@@ -45,6 +58,15 @@ The platform combines foundation model integration, digital signal processing an
 - Automated speech recognition using Grok
 - Automatic language detection
 - Word-level timestamps when returned by the API
+
+- Interactive audio waveform visualization
+- Drag-to-select audio segments
+- Timestamp-based segment annotation
+- Independent segment playback
+- Manual speaker identification
+- Human-guided emotional tone classification
+- Segment-level linguistic error annotation
+- Persistent JSONL annotation storage
 
 ### Phonetics & Prosody Annotation
 
@@ -140,6 +162,7 @@ flowchart TD
 | Data representation | JSONL |
 | Security | Environment variables, consent controls |
 | Version control | Git |
+| Interactive audio visualization | Altair, Pandas |
 
 ## Getting Started
 
@@ -192,6 +215,7 @@ small-data-big-voice-ai/
 ├── app.py
 ├── grok.py
 ├── audio_quality.py
+├── waveform.py
 ├── speech_review.py
 ├── speech_to_text.py
 ├── transcription_metrics.py
@@ -229,7 +253,6 @@ small-data-big-voice-ai/
 
 ## Roadmap
 
-- Interactive timestamped error annotation
 - Acoustic pitch and spectrogram visualization
 - Multilingual text-to-speech evaluation
 - Human preference dataset generation
@@ -244,6 +267,8 @@ The current implementation is an initial research-oriented release. Speech API l
 WER and CER use general-purpose normalization and whitespace-based word segmentation. Language-specific evaluation methods may be required.
 
 The platform generates structured training and evaluation datasets. It does not directly retrain proprietary foundation models.
+
+Interactive waveform visualization and segment playback currently support 16-bit PCM WAV recordings. Speaker identification, emotional tone classification and segment-level linguistic annotations are human-guided.
 
 ## License
 

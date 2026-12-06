@@ -1,10 +1,14 @@
 import streamlit as st
 from audio_quality import analyze_audio
 import hashlib
-from speech_review import render_speech_review
+from speech_review import (
+    render_speech_review,
+    render_segment_annotation
+)
 from dataset_store import save_speech_sample
 from speech_to_text import transcribe_audio, SPEECH_MODEL
 from transcription_metrics import evaluate_transcription
+from waveform import render_waveform, extract_audio_segment
 
 st.set_page_config(
     page_title="Voice Studio",
@@ -53,6 +57,39 @@ if audio is not None:
     st.subheader("Audio Playback")
 
     st.audio(audio)
+    st.subheader("Interactive Audio Waveform")
+
+    
+    waveform_id = hashlib.sha256(audio.getvalue()).hexdigest()
+
+    selected_segment = render_waveform(
+        audio.getvalue(),
+        waveform_id
+    )
+
+    if selected_segment is not None:
+
+        start, end = selected_segment
+
+        st.subheader("Selected Segment Playback")
+
+        segment_audio = extract_audio_segment(
+            audio.getvalue(),
+            start,
+            end
+        )
+
+        st.audio(segment_audio, format="audio/wav")
+
+        st.caption(
+            f"Segment duration: {end - start:.2f} seconds"
+        )
+        render_segment_annotation(
+            waveform_id,
+            start,
+            end
+        )
+
     st.subheader("Automated Audio Quality Analysis")
 
     quality = None
@@ -294,6 +331,9 @@ if audio is not None:
         else:
             review = {
                 **speech_review,
+                "segment_annotations": st.session_state.get(
+                    f"segments_{audio_id}", []
+                ),
                 "review_decision": decision,
                 "consent_confirmed": consent,
                 "human_review_confirmed": confirmed,
