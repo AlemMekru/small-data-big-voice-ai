@@ -10,7 +10,7 @@ from speech_to_text import transcribe_audio, SPEECH_MODEL
 from transcription_metrics import evaluate_transcription
 from waveform import render_waveform, extract_audio_segment
 from language_config import (
-    get_languages,
+    get_speech_languages,
     get_default_target_language
 )
 
@@ -29,7 +29,7 @@ st.caption(
 
 st.divider()
 
-languages = get_languages()
+languages = get_speech_languages()
 
 language_options = {
     item["code"]: item["name"]

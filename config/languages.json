@@ -1,6 +1,14 @@
 {
     "default_source_language": "en",
     "default_target_language": "am",
+    "reference_languages": [
+        {
+            "code": "en",
+            "name": "English",
+            "native_name": "English",
+            "script": "Latin"
+        }
+    ],
     "languages": [
         {
             "code": "am",

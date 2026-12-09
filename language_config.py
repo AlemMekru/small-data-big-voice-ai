@@ -32,3 +32,16 @@ def get_language_by_code(code: str) -> dict:
             return language
 
     raise ValueError(f"Unknown language code: {code}")
+
+def get_reference_languages() -> list:
+    """Return reference languages for comparative evaluation."""
+    return load_language_config().get("reference_languages", [])
+
+def get_speech_languages() -> list:
+    """Return underrepresented and reference languages."""
+    config = load_language_config()
+
+    return (
+        config["languages"]
+        + config.get("reference_languages", [])
+    )
