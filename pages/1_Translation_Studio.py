@@ -4,6 +4,10 @@ import json
 import uuid
 from pathlib import Path
 from datetime import datetime, timezone
+from language_config import (
+    get_languages,
+    get_default_target_language
+)
 
 st.set_page_config(
     page_title="Small Data. Big Voice.",
@@ -32,9 +36,25 @@ with col1:
     )
 
 with col2:
-    target_language = st.text_input(
-        "Target language"
+    languages = get_languages()
+
+    language_options = {
+        language["code"]: language["name"]
+        for language in languages
+    }
+
+    language_codes = list(language_options.keys())
+
+    default_code = get_default_target_language()
+
+    selected_code = st.selectbox(
+        "Target language",
+        options=language_codes,
+        format_func=lambda code: language_options[code],
+        index=language_codes.index(default_code)
     )
+
+    target_language = language_options[selected_code]
 
 source_text = st.text_area(
     "Source text",

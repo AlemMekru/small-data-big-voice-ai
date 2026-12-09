@@ -1,0 +1,96 @@
+{
+    "default_source_language": "en",
+    "default_target_language": "am",
+    "languages": [
+        {
+            "code": "am",
+            "name": "Amharic",
+            "native_name": "አማርኛ",
+            "script": "Ethiopic"
+        },
+        {
+            "code": "ti",
+            "name": "Tigrinya",
+            "native_name": "ትግርኛ",
+            "script": "Ethiopic"
+        },
+        {
+            "code": "om",
+            "name": "Oromo",
+            "native_name": "Afaan Oromoo",
+            "script": "Latin"
+        },
+        {
+            "code": "so",
+            "name": "Somali",
+            "native_name": "Soomaali",
+            "script": "Latin"
+        },
+        {
+            "code": "aa",
+            "name": "Afar",
+            "native_name": "Qafar af",
+            "script": "Latin"
+        },
+        {
+            "code": "sw",
+            "name": "Swahili",
+            "native_name": "Kiswahili",
+            "script": "Latin"
+        },
+        {
+            "code": "ha",
+            "name": "Hausa",
+            "native_name": "Hausa",
+            "script": "Latin"
+        },
+        {
+            "code": "yo",
+            "name": "Yoruba",
+            "native_name": "Yorùbá",
+            "script": "Latin"
+        },
+        {
+            "code": "ig",
+            "name": "Igbo",
+            "native_name": "Igbo",
+            "script": "Latin"
+        },
+        {
+            "code": "zu",
+            "name": "Zulu",
+            "native_name": "isiZulu",
+            "script": "Latin"
+        },
+        {
+            "code": "rw",
+            "name": "Kinyarwanda",
+            "native_name": "Ikinyarwanda",
+            "script": "Latin"
+        },
+        {
+            "code": "ne",
+            "name": "Nepali",
+            "native_name": "नेपाली",
+            "script": "Devanagari"
+        },
+        {
+            "code": "km",
+            "name": "Khmer",
+            "native_name": "ខ្មែរ",
+            "script": "Khmer"
+        },
+        {
+            "code": "iu",
+            "name": "Inuktitut",
+            "native_name": "ᐃᓄᒃᑎᑐᑦ",
+            "script": "Canadian Aboriginal Syllabics"
+        },
+        {
+            "code": "cr",
+            "name": "Cree",
+            "native_name": "ᓀᐦᐃᔭᐍᐏᐣ",
+            "script": "Canadian Aboriginal Syllabics"
+        }
+    ]
+}
