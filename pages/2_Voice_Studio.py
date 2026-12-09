@@ -9,6 +9,10 @@ from dataset_store import save_speech_sample
 from speech_to_text import transcribe_audio, SPEECH_MODEL
 from transcription_metrics import evaluate_transcription
 from waveform import render_waveform, extract_audio_segment
+from language_config import (
+    get_languages,
+    get_default_target_language
+)
 
 st.set_page_config(
     page_title="Voice Studio",
@@ -25,7 +29,25 @@ st.caption(
 
 st.divider()
 
-language = st.text_input("Speech Language")
+languages = get_languages()
+
+language_options = {
+    item["code"]: item["name"]
+    for item in languages
+}
+
+language_codes = list(language_options.keys())
+
+default_code = get_default_target_language()
+
+selected_code = st.selectbox(
+    "Speech Language",
+    options=language_codes,
+    format_func=lambda code: language_options[code],
+    index=language_codes.index(default_code)
+)
+
+language = language_options[selected_code]
 
 recording_type = st.selectbox(
     "Recording Type",
